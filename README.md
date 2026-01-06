@@ -4,11 +4,10 @@ A simple, interactive OpenAPI specification viewer built with Swagger UI that al
 
 ## Features
 
-- 📄 **Load from URL**: Fetch and display OpenAPI specs from any URL
-- ✏️ **YAML Editor**: Write or edit OpenAPI specs directly in the browser
-- 🔄 **Live Preview**: Instantly visualize your changes with the "Render Spec" button
-- 🎨 **Dark Theme**: Clean, modern interface that matches Swagger UI
-- 🔧 **Latest Swagger UI**: Uses Swagger UI 5.31.0
+- **Load from URL**: Fetch and display OpenAPI specs from any URL
+- **YAML Editor**: Write or edit OpenAPI specs directly in the browser
+- **Live Preview**: Instantly visualize your changes with the "Render Spec" button
+- **Latest Swagger UI**: Uses Swagger UI 5.31.0
 
 ## Usage
 
@@ -25,35 +24,7 @@ A simple, interactive OpenAPI specification viewer built with Swagger UI that al
 
 ## GitHub Pages Deployment
 
-This project is configured to automatically deploy to GitHub Pages when you push to the main branch.
-
-### Setup Instructions
-
-1. **Push this repository to GitHub** (if not already done):
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-   git push -u origin main
-   ```
-
-2. **Enable GitHub Pages**:
-   - Go to your repository on GitHub
-   - Navigate to **Settings** → **Pages**
-   - Under "Build and deployment":
-     - Source: Select **GitHub Actions**
-   - Save the settings
-
-3. **Automatic Deployment**:
-   - The GitHub Actions workflow will automatically trigger on push to main
-   - Your site will be available at: `https://YOUR_USERNAME.github.io/YOUR_REPO/`
-
-4. **Manual Deployment** (optional):
-   - Go to **Actions** tab in your repository
-   - Select "Deploy to GitHub Pages" workflow
-   - Click "Run workflow"
+Target URL is : https://tiry.github.io/openapi/
 
 ## Local Development
 
