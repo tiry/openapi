@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="SwaggerUI"
+  />
+  <title>SwaggerUI</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.31.0/swagger-ui.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+    #input-container {
+      background-color: #1b1b1b;
+      padding: 20px;
+      border-bottom: 2px solid #3b4151;
+    }
+    #input-container h2 {
+      color: #fff;
+      margin: 0 0 15px 0;
+      font-family: sans-serif;
+      font-size: 18px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .tab-button {
+      padding: 8px 16px;
+      background-color: #2b2b2b;
+      color: #fff;
+      border: 1px solid #3b4151;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: sans-serif;
+    }
+    .tab-button.active {
+      background-color: #4990e2;
+      border-color: #4990e2;
+    }
+    .tab-button:hover:not(.active) {
+      background-color: #3b3b3b;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    #url-input-form {
+      display: flex;
+      gap: 10px;
+      max-width: 1200px;
+    }
+    #spec-url {
+      flex: 1;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #3b4151;
+      border-radius: 4px;
+      background-color: #2b2b2b;
+      color: #fff;
+    }
+    #yaml-editor-container {
+      max-width: 1200px;
+    }
+    #spec-yaml {
+      width: 100%;
+      min-height: 400px;
+      padding: 10px;
+      font-size: 13px;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
+      border: 1px solid #3b4151;
+      border-radius: 4px;
+      background-color: #2b2b2b;
+      color: #fff;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    #load-url-button, #load-yaml-button, #reset-yaml-button {
+      padding: 10px 20px;
+      font-size: 14px;
+      background-color: #4990e2;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #reset-yaml-button {
+      background-color: #6c757d;
+    }
+    #load-url-button:hover, #load-yaml-button:hover {
+      background-color: #357ab8;
+    }
+    #reset-yaml-button:hover {
+      background-color: #5a6268;
+    }
+    #load-url-button:active, #load-yaml-button:active {
+      background-color: #2a5f8f;
+    }
+    #reset-yaml-button:active {
+      background-color: #495057;
+    }
+    .error-message {
+      color: #ff6b6b;
+      margin-top: 10px;
+      font-family: sans-serif;
+      font-size: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+<div id="input-container">
+  <h2>OpenAPI Spec Viewer</h2>
+  
+  <div class="tabs">
+    <button class="tab-button active" data-tab="url">Load from URL</button>
+    <button class="tab-button" data-tab="yaml">Edit YAML</button>
+  </div>
+  
+  <div id="url-tab" class="tab-content active">
+    <div id="url-input-form">
+      <input 
+        type="text" 
+        id="spec-url" 
+        placeholder="Enter OpenAPI spec URL..." 
+        value="https://docs.mistral.ai/openapi.yaml"
+      />
+      <button id="load-url-button">Load Spec</button>
+    </div>
+  </div>
+  
+  <div id="yaml-tab" class="tab-content">
+    <div id="yaml-editor-container">
+      <textarea id="spec-yaml" placeholder="Paste or write your OpenAPI YAML spec here...">openapi: 3.1.0
+info:
+  title: Sample API
+  version: 1.0.0
+  description: A sample API to demonstrate the YAML editor
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      summary: Get all users
+      description: Returns a list of users
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    name:
+                      type: string
+                      example: John Doe
+                    email:
+                      type: string
+                      example: john@example.com
+  /users/{id}:
+    get:
+      summary: Get user by ID
+      description: Returns a single user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  email:
+                    type: string
+        '404':
+          description: User not found</textarea>
+      <div class="button-group">
+        <button id="load-yaml-button">Render Spec</button>
+        <button id="reset-yaml-button">Reset to Sample</button>
+      </div>
+      <div id="yaml-error" class="error-message"></div>
+    </div>
+  </div>
+</div>
+
+<div id="swagger-ui"></div>
+
+<script src="https://unpkg.com/swagger-ui-dist@5.31.0/swagger-ui-bundle.js" crossorigin></script>
+<script src="https://unpkg.com/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script>
+  const DEFAULT_YAML = `openapi: 3.1.0
+info:
+  title: Sample API
+  version: 1.0.0
+  description: A sample API to demonstrate the YAML editor
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      summary: Get all users
+      description: Returns a list of users
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    name:
+                      type: string
+                      example: John Doe
+                    email:
+                      type: string
+                      example: john@example.com
+  /users/{id}:
+    get:
+      summary: Get user by ID
+      description: Returns a single user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  email:
+                    type: string
+        '404':
+          description: User not found`;
+
+  function showError(message) {
+    const errorDiv = document.getElementById('yaml-error');
+    errorDiv.textContent = message;
+    errorDiv.style.display = 'block';
+  }
+
+  function hideError() {
+    const errorDiv = document.getElementById('yaml-error');
+    errorDiv.style.display = 'none';
+  }
+
+  function loadSpecFromURL(url) {
+    if (!url || url.trim() === '') {
+      alert('Please enter a valid URL');
+      return;
+    }
+    
+    hideError();
+    window.ui = SwaggerUIBundle({
+      url: url.trim(),
+      dom_id: '#swagger-ui',
+    });
+  }
+
+  function loadSpecFromYAML(yamlContent) {
+    if (!yamlContent || yamlContent.trim() === '') {
+      showError('Please enter YAML content');
+      return;
+    }
+    
+    try {
+      // Parse YAML to JSON
+      const spec = jsyaml.load(yamlContent);
+      hideError();
+      
+      // Load the parsed spec
+      window.ui = SwaggerUIBundle({
+        spec: spec,
+        dom_id: '#swagger-ui',
+      });
+    } catch (e) {
+      showError('YAML parsing error: ' + e.message);
+      console.error('YAML parsing error:', e);
+    }
+  }
+  
+  window.onload = () => {
+    // Tab switching
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const tabName = button.dataset.tab;
+        
+        // Update active tab button
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        
+        // Update active tab content
+        tabContents.forEach(content => content.classList.remove('active'));
+        document.getElementById(`${tabName}-tab`).classList.add('active');
+      });
+    });
+    
+    // URL input handlers
+    const urlInput = document.getElementById('spec-url');
+    const loadUrlButton = document.getElementById('load-url-button');
+    
+    loadUrlButton.addEventListener('click', () => {
+      loadSpecFromURL(urlInput.value);
+    });
+    
+    urlInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        loadSpecFromURL(urlInput.value);
+      }
+    });
+    
+    // YAML editor handlers
+    const yamlTextarea = document.getElementById('spec-yaml');
+    const loadYamlButton = document.getElementById('load-yaml-button');
+    const resetYamlButton = document.getElementById('reset-yaml-button');
+    
+    loadYamlButton.addEventListener('click', () => {
+      loadSpecFromYAML(yamlTextarea.value);
+    });
+    
+    resetYamlButton.addEventListener('click', () => {
+      yamlTextarea.value = DEFAULT_YAML;
+      hideError();
+    });
+    
+    // Load default spec on page load (from YAML)
+    loadSpecFromYAML(yamlTextarea.value);
+  };
+</script>
+</body>
+
+</html>
